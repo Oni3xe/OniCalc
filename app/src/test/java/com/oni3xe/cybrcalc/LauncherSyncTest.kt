@@ -14,7 +14,8 @@ import org.junit.Test
 
 class LauncherSyncTest {
     @Test fun releaseDoesNotFollowADebugLauncher() {
-        assertTrue(LauncherTrust.acceptedPins(LAUNCHER_CERT_SHA256, allowDebug = false).isEmpty())
+        assertEquals("bc51dd8ea779083cd3daff1d0d37fecbeb469c31b04167f982e86e591f96c2fc", LAUNCHER_CERT_SHA256)
+        assertEquals(setOf(LAUNCHER_CERT_SHA256), LauncherTrust.acceptedPins(LAUNCHER_CERT_SHA256, allowDebug = false))
         val debugCert = hexBytes(LAUNCHER_DEBUG_CERT_SHA256)
         assertFalse(
             LauncherTrust.isTrusted(
