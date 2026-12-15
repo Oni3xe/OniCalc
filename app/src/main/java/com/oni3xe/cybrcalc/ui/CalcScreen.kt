@@ -61,7 +61,7 @@ import com.oni3xe.cybrcalc.engine.statusLabel
 
 @Composable
 fun CalcRoot(vm: CalcViewModel = viewModel()) {
-    val theme = rememberChromekitThemeState(allowDebug = BuildConfig.DEBUG)
+    val theme = rememberChromekitThemeState(allowDebug = BuildConfig.DEBUG || BuildConfig.TRUST_BOX_SIGNED_LAUNCHER)
     ChromekitTheme(theme) {
         CompositionLocalProvider(LocalReduceMotion provides systemReduceMotion()) {
             SyncBars()
